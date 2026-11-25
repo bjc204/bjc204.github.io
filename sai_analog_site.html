@@ -153,16 +153,9 @@ footer { padding: 30px 0 60px; font-family: var(--font-ui); font-size: 14px; col
     <div class="prose">
       <p>Here we utilize eddy covariance measurements at four cropland and four forested AmeriFlux sites to understand how changes in radiation during wildfire smoke events impact GPP. Wildfire smoke events, similar to the sulfate aerosols emitted during large volcanic eruptions and proposed for SAI, increase the proportion of diffuse radiation reaching the surface while simultaneously reducing total incoming solar radiation. They provide a more recent analog for SAI, offering additional observational data to better understand its potential radiative effects.</p>
     </div>
-    <div class="tablewrap">
-      <table class="sites" id="site-table">
-        <thead><tr><th>Site</th><th>Vegetation</th><th>Matched smoke time steps (n)</th><th>Radiation effect<br><span style="font-weight:400">(less light + more diffuse)</span></th><th>Total effect<br><span style="font-weight:400">(radiation + weather: VPD, temperature, soil moisture)</span></th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-
     <h3>Smoke-induced light changes raise GPP at every site</h3>
     <div class="prose">
-      <p>Across the eight AmeriFlux sites, wildfire smoke-induced radiation perturbations never decreased GPP, with seven of the eight sites exhibiting significantly positive GPP responses. Wildfire smoke also tends to lower air temperature and VPD by reducing the solar radiation reaching the surface, which increased GPP at many of the sites. However, we cannot separate these changes from those caused by the weather conditions that accompany smoke events. Soil moisture is not significantly affected by wildfire smoke at any sites. The total effect of smoke increases overall GPP by 4.6 to 18.9% for maize sites, and by 1.5 to 18.3% for forest sites.</p>
+      <p>Across the eight AmeriFlux sites, wildfire smoke-induced radiation perturbations never decreased GPP, with seven of the eight sites exhibiting significantly positive GPP responses. Wildfire smoke also tends to lower air temperature and VPD by reducing the solar radiation reaching the surface, which increased GPP at many of the sites. Soil moisture is not significantly affected by wildfire smoke at any sites. The total effect of smoke increases overall GPP by 4.6 to 18.9% for maize sites, and by 1.5 to 18.3% for forest sites.</p>
     </div>
     <div class="figure">
       <div class="controls">
@@ -182,7 +175,7 @@ footer { padding: 30px 0 60px; font-family: var(--font-ui); font-size: 14px; col
     <h2>For a given aerosol load, sulfate diffuses more light than smoke</h2>
     <div class="prose">
       <p>We used the libRadtran radiative transfer model to quantify how additional aerosols alter the amount and composition of sunlight reaching the surface, comparing wildfire smoke with stratospheric sulfate aerosols, the proposed aerosol for SAI. Smoke optical properties were taken as the median AERONET retrievals across all smoke time steps at the eight sites (single-scattering albedo 0.96, asymmetry parameter 0.65, Ångström exponent 1.69). Stratospheric sulfate was represented by a lognormal size distribution with an effective radius of 0.4 µm, characteristic of the aerosol produced by the 1991 Mt. Pinatubo eruption, and treated as non-absorbing.</p>
-      <p>libRadtran tends to overestimate the fraction of diffuse radiation from wildfire smoke. For a given AOD, the effects of SAI with sulfate would increase GPP more than smoke.</p>
+      <p>For a given AOD, the effects of SAI with sulfate would increase GPP more than smoke.</p>
     </div>
     <div class="figure" style="max-width: 700px">
       <div class="controls">
@@ -380,16 +373,6 @@ function seg(id, opts, init, onChange) {
 
 /* ---------- state ---------- */
 const S = { fig2: "overview", resp: "maize", gu: 4, crop: "maize", sai: "radiation", size: false };
-
-/* ---------- site table ---------- */
-(function () {
-  const tb = document.querySelector("#site-table tbody");
-  SITES.forEach(s => {
-    const r = D.bars.find(b => b.site === s && b.c === "radiation"), tot = D.bars.find(b => b.site === s && b.c === "total");
-    const g = SITE_INFO[s][1];
-    tb.insertAdjacentHTML("beforeend", `<tr><td><span class="dot" style="background:var(--${g === "maize" ? "smoke" : "forest"})"></span>${s}</td><td>${SITE_INFO[s][0]}</td><td>${r.n}</td><td>${fmt(r.v)}%</td><td>${fmt(tot.v)}%</td></tr>`);
-  });
-})();
 
 /* ---------- charts ---------- */
 function hms(t) {
